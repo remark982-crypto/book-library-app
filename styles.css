@@ -1,0 +1,259 @@
+:root {
+    --bg-main: #0a0d13;
+    --bg-panel: #0f172a;
+    --bg-form: #0b1220;
+    --bg-item: #1e293b;
+    --bg-hover: #263449;
+
+    --border: #2f3a4d;
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+
+    --accent: #3b82f6;
+    --accent-soft: rgba(59,130,246,.18);
+
+    --success: #22c55e;
+    --warning: #facc15;
+
+    --transition: all 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 12px;
+    font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size: 13px;
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    background: var(--bg-panel);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 16px;
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--text-main);
+}
+
+.controls-panel {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    flex-wrap: wrap; 
+    justify-content: center;
+}
+
+.left-column {
+    flex: 1;
+    min-width: 300px;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.right-column {
+    flex: 1;
+    min-width: 300px;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.control-group {
+    background: var(--bg-form);
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-group strong {
+    font-size: 13px;
+    color: var(--text-main);
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-row.horizontal {
+    flex-direction: row;
+    align-items: end;
+}
+
+input,
+select {
+    width: 100%;
+    height: 34px;
+    padding: 6px 10px;
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-main);
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+input::placeholder {
+    color: #6b7280;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.control-group button {
+    align-self: center;
+    min-width: 140px;
+}
+
+button {
+    height: 34px;
+    padding: 0 16px;
+    background: var(--accent);
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+button.secondary {
+    background: #374151;
+}
+
+button.secondary:hover {
+    background: #4b5563;
+}
+
+#bookList {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 980px;
+    max-height: 460px;
+    overflow-y: auto;
+}
+
+#bookList li {
+    margin: 0 auto 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-item);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+#bookList li:hover {
+    background: var(--bg-hover);
+}
+
+.book-compact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.book-title {
+    font-weight: 500;
+    color: #fff;
+}
+
+.book-details {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.status-micro {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 500;
+}
+
+.status-read {
+    background: rgba(34,197,94,.18);
+    color: var(--success);
+}
+
+.status-unread {
+    background: rgba(250,204,21,.18);
+    color: var(--warning);
+}
+
+#bookList::-webkit-scrollbar {
+    width: 6px;
+}
+
+#bookList::-webkit-scrollbar-thumb {
+    background: #374151;
+    border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+    .controls-panel {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .left-column,
+    .right-column {
+        max-width: 600px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-row.horizontal {
+        flex-direction: column;
+    }
+}
+
+.load-button-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.load-button-wrapper button {
+    min-width: 180px;
+    padding: 0 20px;
+}

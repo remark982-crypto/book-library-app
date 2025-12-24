@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Список книг</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Список книг</h1>
+      <!-- Левая колонка -->
+      <div class="controls-panel">
+        <div class="left-column">
+          <div class="control-group">
+            <strong>Добавить книгу</strong>
+
+            <div class="form-group">
+              <label for="newBookTitle">Название книги:</label>
+              <input
+                type="text"
+                id="newBookTitle"
+                placeholder="Введите название книги"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="newBookAuthor">Автор:</label>
+              <input
+                type="text"
+                id="newBookAuthor"
+                placeholder="Введите имя автора"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="newBookYear">Год издания:</label>
+              <input
+                type="number"
+                id="newBookYear"
+                placeholder="Введите год издания"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="read/noread">Прочитано/Не прочитано</label>
+              <select id="read/noread" required>
+                <option value="" disabled selected>
+                  Прочитано/Не прочитано
+                </option>
+                <option value="read">Прочитано</option>
+                <option value="noread">Не прочитано</option>
+              </select>
+            </div>
+
+            <button id="addBookButton" type="button">Добавить книгу</button>
+          </div>
+
+          <div class="control-group">
+            <strong>Удалить книгу</strong>
+
+            <div class="form-group">
+              <label for="deleteBookTitle">Название книги для удаления:</label>
+              <input
+                type="text"
+                id="deleteBookTitle"
+                placeholder="Введите название книги"
+                required
+              />
+            </div>
+
+            <button id="deleteBookButton" type="button">Удалить книгу</button>
+          </div>
+        </div>
+
+        <!-- Правая колонка -->
+        <div class="right-column">
+          <div class="control-group">
+            <strong>Изменить статус</strong>
+
+            <div class="form-group">
+              <label for="changeStatusTitle">Название книги:</label>
+              <input
+                type="text"
+                id="changeStatusTitle"
+                placeholder="Введите название книги"
+                required
+              />
+            </div>
+
+            <button id="changeStatusButton" type="button">
+              Изменить статус
+            </button>
+          </div>
+
+          <div class="control-group">
+            <strong>Поиск книги</strong>
+
+            <div class="form-group">
+              <label for="searchBook">Поиск книги:</label>
+              <input
+                type="text"
+                id="searchBook"
+                placeholder="Введите название книги или автора"
+              />
+            </div>
+
+            <button id="searchButton" type="button">Найти книгу</button>
+          </div>
+
+          <div class="control-group">
+            <strong>Фильтр по статусу</strong>
+
+            <div class="form-group">
+              <label for="filterStatus">Фильтр по статусу:</label>
+              <select id="filterStatus">
+                <option value="" selected>Все книги</option>
+                <option value="read">Прочитано</option>
+                <option value="noread">Не прочитано</option>
+              </select>
+            </div>
+
+            <button id="saveButton" type="button">Сохранить список книг</button>
+          </div>
+        </div>
+      </div>
+
+      <ul id="bookList"></ul>
+
+      <div class="load-button-wrapper">
+        <button type="button" id="loadBooksButton">
+          Загрузить список книг
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
